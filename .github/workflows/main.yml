@@ -30,7 +30,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: dorny/paths-filter@v3
+      # dorny/paths-filter v4 已切换到 Node 24 运行时
+      - uses: dorny/paths-filter@v4
         id: filter
         with:
           filters: |
@@ -71,14 +72,14 @@ jobs:
             base: "/compass/tools/"
             condition: ${{ needs.changes.outputs.tools == 'true' || needs.changes.outputs.shared == 'true' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      # pnpm 11+ 推荐使用 pnpm/setup，同时安装 Node 运行时
-      # version: 11.25.0 对应你本地的 pnpm 版本
-      # runtime: node@26.15.1 对应你本地的 Node 版本
-      - uses: pnpm/setup@v1
+      # pnpm/setup v2 要求 pnpm 11+，且下载独立二进制，不依赖 npm
+      # version 与 package.json 的 packageManager 一致
+      # runtime 指定 Node 版本
+      - uses: pnpm/setup@v2
         with:
           version: 11.25.0
           runtime: node@26.15.1
@@ -94,7 +95,7 @@ jobs:
 
       - name: Upload ${{ matrix.app }} artifact
         if: matrix.condition
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.app }}-dist
           path: apps/${{ matrix.app }}/dist
@@ -109,7 +110,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v4
+      # download-artifact v8 与 upload-artifact v7 配套
+      - uses: actions/download-artifact@v8
         with:
           pattern: '*-dist'
           path: artifacts
@@ -129,9 +131,11 @@ jobs:
             cp -r artifacts/tools-dist/. site/tools/
           fi
 
-      - uses: actions/upload-pages-artifact@v3
+      # upload-pages-artifact v5.0.1 是当前最新稳定版
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: site
 
-      - uses: actions/deploy-pages@v4
+      # deploy-pages v5.0.1 是当前最新稳定版
+      - uses: actions/deploy-pages@v5.0.1
         id: deployment
