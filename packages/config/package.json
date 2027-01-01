@@ -1,0 +1,14 @@
+{
+  "name": "@compass/config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./vite": "./src/vite.ts"
+  },
+  "devDependencies": {
+    "vite": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

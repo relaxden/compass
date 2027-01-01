@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "./src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@compass/ui/components",
+    "utils": "@compass/ui/lib/utils",
+    "ui": "@compass/ui/components/ui",
+    "lib": "@compass/ui/lib",
+    "hooks": "@compass/ui/hooks"
+  }
+}
